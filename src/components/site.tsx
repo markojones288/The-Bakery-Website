@@ -52,10 +52,10 @@ export function Action({
   );
 }
 
-export function PhotoBandWithHost({ src = "/images/studio-hero.jpg" }: { src?: string }) {
+export function PhotoBandWithHost({ src = "/images/studio-band.jpg" }: { src?: string }) {
   return (
     <section className="photo-band" aria-label="The studio">
-      <img src={src} alt="The Bakery studio lounge with mid-century furniture and the white cyclorama" loading="lazy" />
+      <img src={src} alt="The white cyclorama set up with softboxes, a camera stand and the tether station" loading="lazy" />
       <div className="host-card">
         <div className="avatar" aria-hidden />
         <div>

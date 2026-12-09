@@ -2,11 +2,14 @@
    Fonts. Drop the licensed .woff2 files into /public/fonts with these
    names; until then the fallbacks below are used.
 ------------------------------------------------------------------- */
+/* Installed: Pangram Medium (also used for Regular until that file is added).
+   To add the rest, put the licensed .woff2 files in /public/fonts and uncomment:
 @font-face { font-family: "Neue Haas Display"; src: url("/fonts/NeueHaasDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Pangram"; src: url("/fonts/Pangram-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Pangram"; src: url("/fonts/Pangram-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "PP Neue Montreal"; src: url("/fonts/PPNeueMontreal-Book.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "PP Neue Montreal"; src: url("/fonts/PPNeueMontreal-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+*/
+@font-face { font-family: "Pangram"; src: url("/fonts/Pangram-Medium.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
 
 :root {
   --ink: #323232;
@@ -150,7 +153,7 @@ main { display: block; }
 
 /* ---------------------------------------------------------- photo band with host card (About, FAQ, Booking) */
 .photo-band { position: relative; height: clamp(320px, 38vw, 549px); overflow: hidden; background: var(--off); }
-.photo-band img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.05); }
 .host-card { position: absolute; right: 0; bottom: 0; width: min(572px, 100%); min-height: 175px; background: var(--teal); display: flex; gap: 21px; align-items: center; padding: 29px 24px; }
 .host-card .avatar { width: 111px; height: 111px; background: var(--bg); flex: none; object-fit: cover; }
 

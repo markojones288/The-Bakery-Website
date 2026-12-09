@@ -30,7 +30,10 @@ export const IMAGES = {
   map: "/images/studio-map.jpg",
   gallery1: "/images/gallery-1.jpg",
   gallery2: "/images/gallery-2.jpg",
+  gallery3: "/images/gallery-3.jpg",
   gallery4: "/images/gallery-4.jpg",
+  gallery5: "/images/gallery-5.jpg",
+  band: "/images/studio-band.jpg",
 };
 
 export const HOME = {
