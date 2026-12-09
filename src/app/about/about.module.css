@@ -1,0 +1,29 @@
+.hero { position: relative; height: clamp(760px, 70vw, 1015px); overflow: hidden; background: #8a8a85; }
+.heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: brightness(0.85); }
+.panel { position: absolute; left: 0; bottom: 0; display: flex; height: min(680px, 72%); }
+.panelRed { width: min(569px, 82vw); background: var(--red-2); padding: 32px 35px; display: grid; align-content: start; gap: 24px; overflow: auto; }
+.panelRed h1 { font-size: clamp(52px, 6.4vw, 92px); }
+.panelText { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+.mapTab { width: 43px; background: var(--pink-2); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 24px 0; text-decoration: none; font-size: 22px; }
+.mapTab span:first-child { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+.map { padding-top: 40px; padding-bottom: 60px; border-bottom: 1px dashed var(--ink); }
+.mapGrid { display: grid; grid-template-columns: minmax(0, 847px) 416px; justify-content: space-between; gap: 32px; margin-top: 26px; align-items: center; }
+.mapImg { aspect-ratio: 847 / 474; overflow: hidden; border-radius: 14px; border: 1px solid var(--ink); background: var(--cell); }
+.mapImg { position: relative; }
+.dot { position: absolute; width: 3.5%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--ink); }
+.mapImg img { width: 100%; height: 100%; object-fit: cover; }
+.rooms { list-style: none; margin: 0 calc(-1 * var(--gutter)) 0 0; padding: 0; display: grid; gap: 4px; }
+.rooms li { height: 59px; display: flex; align-items: center; padding-left: 49px; border-radius: 200px 0 0 200px; }
+
+.pitch { display: grid; grid-template-columns: minmax(0, 820px) 384px; justify-content: space-between; gap: 32px; padding-top: 96px; padding-bottom: 125px; }
+.pitchSide { display: grid; gap: 37px; justify-items: start; align-content: start; }
+
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 760px; display: flex; align-items: flex-end; padding-top: 120px; }
+  .panel { position: relative; height: auto; }
+  .panelRed h1 { font-size: clamp(52px, 6.4vw, 92px); }
+.panelText { font-size: 18px; }
+  .mapGrid, .pitch { grid-template-columns: 1fr; }
+  .rooms { margin-right: 0; }
+}

@@ -1,0 +1,84 @@
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 820px) minmax(0, 508px); justify-content: space-between; gap: 24px; padding-top: 95px; padding-bottom: 93px; }
+.heroAside { display: grid; gap: 24px; align-content: start; justify-items: start; padding-top: 17px; }
+
+.heroPhoto { position: relative; height: clamp(420px, 41vw, 590px); overflow: hidden; background: var(--off); }
+.heroPhoto > img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.eventBox {
+  position: absolute; top: 0; left: 0; width: min(864px, 60%); height: 181px; background: var(--yellow-2);
+  display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink);
+  font-size: 20px; line-height: 0.8; text-transform: lowercase; color: var(--ink-2);
+}
+.eventBox > div { padding: 26px 29px; border-right: 1px solid var(--ink); }
+.eventBox > div:last-child { border-right: 0; }
+.eventDates { margin-top: 18px; line-height: 1; }
+.bookBar { position: absolute; right: 0; bottom: 0; width: min(576px, 100%); height: 63px; display: flex; background: var(--pink-2); text-transform: lowercase; font-size: 20px; line-height: 0.95; color: var(--ink-2); }
+.bookBarText { flex: 1; display: flex; align-items: center; padding: 0 24px 0 39px; text-decoration: none; }
+.bookBarBtn { width: 223px; background: var(--red); display: grid; place-items: center; text-decoration: none; }
+.bookBar a:hover { text-decoration: underline; }
+
+/* The space */
+.space { padding-top: 72px; padding-bottom: 72px; }
+.spaceTitle { max-width: 586px; margin-top: 15px; }
+.spaceCols { display: grid; grid-template-columns: 426px 440px 1fr; gap: 20px; margin-top: 70px; margin-bottom: 40px; align-items: start; }
+.spaceImg { justify-self: end; width: min(438px, 100%); aspect-ratio: 438 / 249; object-fit: cover; opacity: 0.8; mix-blend-mode: darken; }
+
+/* Three ways */
+.ways { background: var(--pink-2); padding: 30px 0 64px; overflow: hidden; }
+.waysRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 64px 0 0; max-width: 1440px; margin: 0 auto; }
+.way { aspect-ratio: 1; width: min(458px, 100%); justify-self: center; background: var(--bg); display: grid; place-items: center; text-align: center; }
+.way0 { border-radius: 50%; transform: rotate(-7.95deg); }
+.way1 { transform: rotate(11.61deg); }
+.way2 { border-radius: 400px 0 0 400px; transform: rotate(-10.47deg); }
+.wayInner { display: grid; justify-items: center; gap: 16px; padding: 12%; }
+.wayTitle { font-family: var(--font-alt); font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
+.wayText { font-size: 14px; line-height: 1.1; max-width: 375px; }
+.wayLink { font-size: 16px; text-decoration: none; margin-top: 12px; }
+.wayLink:hover { text-decoration: underline; }
+
+/* Why */
+.why { padding-top: 72px; padding-bottom: 72px; border-top: 1px solid rgba(245, 247, 235, 0.35); }
+.whyGrid { display: grid; grid-template-columns: 760px 1fr; gap: 57px; margin-top: 32px; }
+.whyImg { height: 380px; overflow: hidden; }
+.whyImg img { width: 380px; height: 100%; object-fit: cover; }
+.whyText { display: grid; gap: 22px; align-content: start; justify-items: start; max-width: 576px; }
+
+/* Projects */
+.projects { background: var(--green); border-top: 1px solid var(--line-soft); padding: 72px 0; }
+.projectsHead { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 30px; flex-wrap: wrap; }
+.projectGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.project { text-decoration: none; display: grid; gap: 18px; }
+.projectMedia { aspect-ratio: 448 / 320; background: var(--placeholder); }
+.project:hover p { text-decoration: underline; }
+
+/* Steps */
+.steps { padding-top: 87px; padding-bottom: 0; }
+.stepGrid { list-style: none; padding: 0; margin: 100px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px dashed var(--ink); border-bottom: 0; }
+.stepGrid li { padding: 0 34px 40px; border-right: 1px dashed var(--ink); display: grid; gap: 14px; align-content: start; }
+.stepGrid li:last-child { border-right: 0; }
+.stepGrid .numeral, .stepGrid :global(.numeral) { margin-top: 10px; }
+
+/* Conversation card */
+.conversation { background: var(--tan); border-top: 1px solid var(--line-soft); padding: 38px 24px 48px 49px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; }
+  .spaceCols { grid-template-columns: 1fr 1fr; }
+  .spaceImg { grid-column: 1 / -1; justify-self: start; }
+  .whyGrid { grid-template-columns: 1fr; }
+  .whyImg { height: auto; }
+  .whyImg img { width: 100%; height: 420px; }
+  .waysRow { grid-template-columns: 1fr; gap: 48px; padding: 48px var(--gutter) 0; }
+  .way { width: min(458px, 90vw); }
+}
+@media (max-width: 760px) {
+  .eventBox { width: 100%; height: auto; font-size: 16px; }
+  .eventBox > div { padding: 16px; }
+  .bookBar { font-size: 16px; }
+  .bookBarText { padding-left: 16px; }
+  .bookBarBtn { width: 140px; }
+  .spaceCols { grid-template-columns: 1fr; }
+  .projectGrid, .stepGrid { grid-template-columns: 1fr; }
+  .stepGrid li { border-right: 0; border-bottom: 1px dashed var(--ink); }
+  .conversation { padding: 28px 20px; }
+}
