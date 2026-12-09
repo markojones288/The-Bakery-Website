@@ -10,7 +10,6 @@ export default function PortfolioPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">PORTFOLIO</p>
         <div className="cols">

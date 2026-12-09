@@ -14,7 +14,6 @@ export default function FaqPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">FREQUENTLY ASKED QUESTIONS · THE BAKERY</p>
         <div className="cols">

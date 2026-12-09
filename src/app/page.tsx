@@ -7,7 +7,6 @@ import s from "./home.module.css";
 export default function HomePage() {
   return (
     <PageShell>
-      <hr className="divider" />
       <section className={`wrap ${s.hero}`}>
         <h1 className="display-xl">
           {HOME.title[0]}

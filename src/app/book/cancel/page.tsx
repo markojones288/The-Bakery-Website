@@ -47,7 +47,6 @@ export default async function CancelPage({ searchParams }: { searchParams: Promi
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro" style={{ paddingBottom: 140, maxWidth: 1000, marginInline: 0 }}>
         <p className="kicker">THE BAKERY / CANCEL BOOKING {b.reference}</p>
         {b.status === "cancelled" ? (

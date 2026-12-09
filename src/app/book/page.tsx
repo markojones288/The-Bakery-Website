@@ -13,7 +13,6 @@ export default function BookPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <BookingFlow demo={isDemo} />
     </PageShell>
   );

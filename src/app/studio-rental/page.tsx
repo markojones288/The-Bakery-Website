@@ -14,7 +14,6 @@ export default function RentalPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">STUDIO RENTAL</p>
         <div className="cols">

@@ -9,7 +9,6 @@ export default function ContactPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">THE BAKERY / CONTACT</p>
         <div className="cols">

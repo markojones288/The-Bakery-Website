@@ -11,7 +11,6 @@ export default function EventsPage() {
   return (
     <PageShell>
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">EVENTS</p>
         <div className="cols">

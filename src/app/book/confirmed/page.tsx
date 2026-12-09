@@ -58,7 +58,6 @@ export default async function ConfirmedPage({ searchParams }: { searchParams: Pr
       {pending && <meta httpEquiv="refresh" content="3" />}
       <ClearSavedBooking />
       <div style={{ height: 78 }} />
-      <hr className="divider" />
       <section className="wrap page-intro">
         <p className="kicker">THE BAKERY / {pending ? "CONFIRMING PAYMENT" : failed ? "BOOKING " + b.status.toUpperCase() : "BOOKING CONFIRMED"}</p>
         <div className="cols" style={{ alignItems: "end" }}>
