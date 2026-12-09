@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Action, PageShell } from "@/components/site";
 import { HOME, IMAGES } from "@/content/site";
 import s from "./home.module.css";
@@ -20,7 +21,7 @@ export default function HomePage() {
       </section>
 
       <section className={s.heroPhoto} aria-label="Studio photo">
-        <img src={IMAGES.hero} alt="The Bakery studio: white cyclorama, lounge furniture and plants" />
+        <Image src={IMAGES.hero} alt="The Bakery studio: mid-century lounge in front of the white cyclorama" sizes="100vw" priority placeholder="blur" />
         <div className={s.eventBox} aria-label="Upcoming event">
           {[0, 1, 2].map((i) => (
             <div key={i}>
@@ -45,7 +46,7 @@ export default function HomePage() {
         <div className={s.spaceCols}>
           <p className="lead-tight">{HOME.space.a}</p>
           <p className="lead-tight">{HOME.space.b}</p>
-          <img src={IMAGES.detail} alt="Studio detail" className={s.spaceImg} loading="lazy" />
+          <Image src={IMAGES.detail} alt="Exposed rafters and studio lighting" className={s.spaceImg} sizes="(max-width: 760px) 100vw, 30vw" />
         </div>
         <Action href="/about" tone="plain">About the studio</Action>
       </section>
@@ -72,7 +73,7 @@ export default function HomePage() {
         <p className="eyebrow">{HOME.why.label}</p>
         <div className={s.whyGrid}>
           <div className={s.whyImg}>
-            <img src={IMAGES.cyc} alt="The white cyclorama with grip stands" loading="lazy" />
+            <Image src={IMAGES.cyc} alt="Wall of seamless paper rolls with the tether station cart" sizes="(max-width: 1100px) 100vw, 27vw" />
           </div>
           <div className={s.whyText}>
             <h2 className="display-m">

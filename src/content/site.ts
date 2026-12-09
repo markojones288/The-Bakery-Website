@@ -23,18 +23,16 @@ export const FOOTER_EXPLORE = [
   { href: "/faq", label: "FAQ" },
 ];
 
-export const IMAGES = {
-  hero: "/images/studio-hero.jpg",
-  detail: "/images/studio-detail.jpg",
-  cyc: "/images/studio-cyc.jpg",
-  map: "/images/studio-map.jpg",
-  gallery1: "/images/gallery-1.jpg",
-  gallery2: "/images/gallery-2.jpg",
-  gallery3: "/images/gallery-3.jpg",
-  gallery4: "/images/gallery-4.jpg",
-  gallery5: "/images/gallery-5.jpg",
-  band: "/images/studio-band.jpg",
-};
+// Photos from the Figma file. Each sits in the same slot as in the design.
+import hero from "../../public/images/studio-hero.jpg"; // lounge + cyclorama (home/about/rental hero, photo band)
+import detail from "../../public/images/studio-detail.jpg"; // ceiling + studio detail (home "the space", gallery circle)
+import cyc from "../../public/images/studio-cyc.jpg"; // seamless paper wall + tether cart (home "why")
+import gallery1 from "../../public/images/gallery-1.jpg"; // pop-up market (gallery)
+import gallery2 from "../../public/images/gallery-2.jpg"; // paper rolls + camera stand (gallery)
+import gallery4 from "../../public/images/gallery-4.jpg"; // lounge detail (gallery)
+import map from "../../public/images/studio-map.jpg";
+
+export const IMAGES = { hero, detail, cyc, map, gallery1, gallery2, gallery4 };
 
 export const HOME = {
   title: ["shoot. style.", "gather."],

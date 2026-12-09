@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Action, PageShell, PhotoBandWithHost } from "@/components/site";
 import { ABOUT, IMAGES } from "@/content/site";
 import s from "./about.module.css";
@@ -15,7 +16,7 @@ export default function AboutPage() {
   return (
     <PageShell header="overlay">
       <section className={s.hero}>
-        <img className={s.heroImg} src={IMAGES.hero} alt="The Bakery lounge and cyclorama" />
+        <Image className={s.heroImg} src={IMAGES.hero} alt="The Bakery lounge and cyclorama" sizes="100vw" priority placeholder="blur" />
         <div className={s.panel}>
           <div className={s.panelRed}>
             <h1 className="display-xl">
@@ -38,7 +39,7 @@ export default function AboutPage() {
         <p className="eyebrow">studio map</p>
         <div className={s.mapGrid}>
           <div className={s.mapImg}>
-            <img src={IMAGES.map} alt="Map of the studio’s neighborhood in Barrio Logan" loading="lazy" />
+            <Image src={IMAGES.map} alt="Map of the studio’s neighborhood in Barrio Logan" sizes="(max-width: 900px) 100vw, 60vw" />
             {DOTS.map(([x, y, c], i) => (
               <span key={i} className={s.dot} style={{ left: `${x}%`, top: `${y}%`, background: c }} aria-hidden />
             ))}

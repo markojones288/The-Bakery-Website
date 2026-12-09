@@ -2,13 +2,13 @@
 .intro { display: grid; grid-template-columns: minmax(0, 800px) 496px; justify-content: space-between; gap: 32px; padding-top: 166px; }
 .introText { font-family: var(--font-alt); font-weight: 400; font-size: 20px; line-height: 1.25; padding-top: 18px; }
 .circles { display: grid; grid-auto-flow: column; grid-auto-columns: 508px; gap: 8px; margin-top: 110px; margin-left: -365px; }
-.circles img { width: 508px; height: 508px; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.circles img { width: 508px; height: 508px; object-fit: cover; }
 .round { border-radius: 50%; }
 .square { border-radius: 0; }
 .bowl { border-radius: 0 0 400px 400px; }
 
 .masonry { columns: 3; column-gap: 17px; padding-top: 102px; padding-bottom: 102px; }
-.masonry img { width: 100%; object-fit: cover; margin-bottom: 18px; break-inside: avoid; background: var(--placeholder); }
+.masonry img { width: 100%; height: auto; object-fit: cover; margin-bottom: 18px; break-inside: avoid; background: var(--placeholder); }
 .t0 { aspect-ratio: 452 / 233; }
 .t1 { aspect-ratio: 453 / 540; }
 .t2 { aspect-ratio: 1; }

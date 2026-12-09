@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { NAV, FOOTER_EXPLORE } from "@/content/site";
+import { NAV, FOOTER_EXPLORE, IMAGES } from "@/content/site";
 import { HeaderClient } from "./header-client";
 
 export function SiteHeader({ variant = "default" }: { variant?: "default" | "red" | "overlay" }) {
@@ -52,10 +53,10 @@ export function Action({
   );
 }
 
-export function PhotoBandWithHost({ src = "/images/studio-band.jpg" }: { src?: string }) {
+export function PhotoBandWithHost({ src = IMAGES.hero }: { src?: StaticImageData }) {
   return (
     <section className="photo-band" aria-label="The studio">
-      <img src={src} alt="The white cyclorama set up with softboxes, a camera stand and the tether station" loading="lazy" />
+      <Image src={src} alt="The studio lounge in front of the white cyclorama" sizes="100vw" placeholder="blur" />
       <div className="host-card">
         <div className="avatar" aria-hidden />
         <div>

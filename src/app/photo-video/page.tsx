@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageShell } from "@/components/site";
 import { GALLERY, IMAGES } from "@/content/site";
 import s from "./gallery.module.css";
@@ -6,23 +7,20 @@ import s from "./gallery.module.css";
 export const metadata: Metadata = { title: "Photo & Video", description: "Gallery of The Bakery studio in Barrio Logan, San Diego." };
 
 const circles = [
-  { src: IMAGES.gallery4, shape: s.round, alt: "Eames molded plywood lounge chairs" },
-  { src: IMAGES.band, shape: s.square, alt: "The cyclorama with softboxes and a camera stand" },
-  { src: IMAGES.cyc, shape: s.round, alt: "The white cyclorama with an LED panel" },
-  { src: IMAGES.gallery2, shape: s.bowl, alt: "Eames lounge chair and ottoman" },
+  { src: IMAGES.gallery4, shape: s.round, alt: "Lounge chairs in the studio" },
+  { src: IMAGES.gallery1, shape: s.square, alt: "Pop-up market in the studio" },
+  { src: IMAGES.detail, shape: s.round, alt: "Rafters and lighting over the studio" },
+  { src: IMAGES.gallery2, shape: s.bowl, alt: "Seamless paper rolls and camera stand" },
 ];
 
 // Masonry tiles. Add more photos here as they come in.
 const tiles = [
-  { src: IMAGES.hero, alt: "Lighting setup on the cyclorama" },
-  { src: IMAGES.gallery1, alt: "Pair of leather lounge chairs" },
-  { src: IMAGES.cyc, alt: "Cyclorama with a stool and LED panel" },
-  { src: IMAGES.gallery3, alt: "Leather executive chairs" },
-  { src: IMAGES.detail, alt: "Leather lounge chair and ottoman" },
-  { src: IMAGES.gallery5, alt: "Acrylic bar stools" },
-  { src: IMAGES.gallery2, alt: "Eames lounge chair" },
-  { src: IMAGES.band, alt: "Tether station and cyclorama" },
-  { src: IMAGES.gallery4, alt: "Eames molded plywood chairs" },
+  { src: IMAGES.hero, alt: "Mid-century lounge in front of the cyclorama" },
+  { src: IMAGES.gallery2, alt: "Seamless paper rolls and camera stand" },
+  { src: IMAGES.gallery1, alt: "Pop-up market in the studio" },
+  { src: IMAGES.cyc, alt: "Wall of seamless paper rolls with the tether station cart" },
+  { src: IMAGES.gallery4, alt: "Lounge chairs in the studio" },
+  { src: IMAGES.detail, alt: "Rafters and lighting over the studio" },
 ];
 
 export default function GalleryPage() {
@@ -35,14 +33,14 @@ export default function GalleryPage() {
         </div>
         <div className={s.circles}>
           {circles.map((c, i) => (
-            <img key={i} src={c.src} alt={c.alt} className={c.shape} />
+            <Image key={i} src={c.src} alt={c.alt} className={c.shape} sizes="(max-width: 1100px) 300px, 508px" priority={i < 2} />
           ))}
         </div>
       </section>
 
       <section className={`wrap ${s.masonry}`} aria-label="Gallery">
         {tiles.map((t, i) => (
-          <img key={i} src={t.src} alt={t.alt} loading="lazy" className={s[`t${i % 3}`]} />
+          <Image key={i} src={t.src} alt={t.alt} className={s[`t${i % 3}`]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
         ))}
       </section>
 

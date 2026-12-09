@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Action, PageShell } from "@/components/site";
 import { IMAGES, RENTAL } from "@/content/site";
 import s from "./rental.module.css";
@@ -24,7 +25,7 @@ export default function RentalPage() {
 
       <section className="wrap">
         <div className={s.gallery}>
-          <img src={IMAGES.hero} alt="The main studio with cyclorama and lounge" />
+          <Image src={IMAGES.hero} alt="The main studio with cyclorama and lounge" sizes="100vw" priority placeholder="blur" />
           <Link href="/photo-video" className={s.galleryBtn}>view full gallery</Link>
         </div>
       </section>

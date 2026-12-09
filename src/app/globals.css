@@ -153,7 +153,7 @@ main { display: block; }
 
 /* ---------------------------------------------------------- photo band with host card (About, FAQ, Booking) */
 .photo-band { position: relative; height: clamp(320px, 38vw, 549px); overflow: hidden; background: var(--off); }
-.photo-band img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.05); }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .host-card { position: absolute; right: 0; bottom: 0; width: min(572px, 100%); min-height: 175px; background: var(--teal); display: flex; gap: 21px; align-items: center; padding: 29px 24px; }
 .host-card .avatar { width: 111px; height: 111px; background: var(--bg); flex: none; object-fit: cover; }
 
