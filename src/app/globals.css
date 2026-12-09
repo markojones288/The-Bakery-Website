@@ -79,7 +79,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .caps { font-size: 13px; line-height: 1.15; letter-spacing: 0.05em; text-transform: uppercase; }
 
 /* ---------------------------------------------------------- layout */
-.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; width: 100%; }
+.wrap { padding-inline: var(--gutter); width: 100%; }
 .divider { height: 1px; background: var(--line-soft); border: 0; margin: 0; }
 .dotted-top { border-top: 1px dashed var(--ink); }
 main { display: block; }
