@@ -12,36 +12,40 @@ const TOP = `0,0 105,0 ${SEAM.split(" ").reverse().join(" ")}`;
 const BOTTOM = `${SEAM} 105,105 0,105`;
 
 export function FooterIcon() {
-  const ref = useRef<SVGSVGElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const spin = () => {
     const el = ref.current;
     if (!el || el.classList.contains("spinning")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.classList.add("spinning");
   };
+  // Each half is its own <svg> so it can turn in 3D (CSS 3D transforms don't apply inside an SVG).
   return (
-    <svg
+    <span
       ref={ref}
       className="icon bakery-icon"
-      viewBox="0 0 105 105"
-      width={105}
-      height={105}
       aria-hidden
       onMouseEnter={spin}
       onAnimationEnd={(e) => {
-        // Both halves finish together; reset on the last one so the next hover can replay it.
+        // Both halves finish together; reset on the bottom one so the next hover can replay it.
         if ((e.target as Element).classList.contains("half-bottom")) ref.current?.classList.remove("spinning");
       }}
     >
-      <defs>
-        <g id="bakery-icon-shape" fill="currentColor">
-          {PATHS.map((d, i) => <path key={i} d={d} />)}
-        </g>
-        <clipPath id="bakery-icon-top"><polygon points={TOP} /></clipPath>
-        <clipPath id="bakery-icon-bottom"><polygon points={BOTTOM} /></clipPath>
-      </defs>
-      <g className="half half-top"><use href="#bakery-icon-shape" clipPath="url(#bakery-icon-top)" /></g>
-      <g className="half half-bottom"><use href="#bakery-icon-shape" clipPath="url(#bakery-icon-bottom)" /></g>
-    </svg>
+      <svg className="half half-top" viewBox="0 0 105 105" width={105} height={105}>
+        <defs>
+          <g id="bakery-icon-shape" fill="currentColor">
+            {PATHS.map((d, i) => <path key={i} d={d} />)}
+          </g>
+          <clipPath id="bakery-icon-top"><polygon points={TOP} /></clipPath>
+        </defs>
+        <use href="#bakery-icon-shape" clipPath="url(#bakery-icon-top)" />
+      </svg>
+      <svg className="half half-bottom" viewBox="0 0 105 105" width={105} height={105}>
+        <defs>
+          <clipPath id="bakery-icon-bottom"><polygon points={BOTTOM} /></clipPath>
+        </defs>
+        <use href="#bakery-icon-shape" clipPath="url(#bakery-icon-bottom)" />
+      </svg>
+    </span>
   );
 }
