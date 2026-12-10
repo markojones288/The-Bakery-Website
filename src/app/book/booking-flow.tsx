@@ -36,9 +36,9 @@ const STORAGE_KEY = "bakery-booking-v1";
 const emptyContact: Contact = { name: "", email: "", phone: "", company: "", productionType: "Photo", crewSize: "", notes: "", agreeTerms: false, agreeDamage: false };
 
 const INTRO: Record<Step, { title: string; text: string }> = {
-  1: { title: "Book the studio.", text: "Pick a date and start time, add any gear, and pay online. Your booking is confirmed the moment payment goes through." },
-  2: { title: "Add gear.", text: "Everything on the included list is yours for the session. Add paid lighting, paper or projection here; prices are flat per booking." },
-  3: { title: "Almost there.", text: "Tell us who’s coming and agree to the studio rules. You’ll pay on Stripe’s secure checkout, and your booking is confirmed straight away." },
+  1: { title: "Book the studio.", text: "Pick a time, add any gear, pay online." },
+  2: { title: "Add gear.", text: "Optional lighting, paper and projection, flat fee per booking." },
+  3: { title: "Almost there.", text: "Tell us who’s coming, then pay securely." },
 };
 const STEP_NAMES = ["Date & time", "Add-ons", "Details & pay", "Confirmed"];
 const WEEKDAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
@@ -205,7 +205,7 @@ export function BookingFlow({ demo }: { demo: boolean }) {
       {start ? (
         <>
           <p className={s.summaryDate}>{start.toFormat("cccc,")}<br />{start.toFormat("LLLL d")}</p>
-          <p className="caps">{start.toFormat("h:mm a")} – {end!.toFormat("h:mm a")} / {hours} HRS / SAN DIEGO TIME</p>
+          <p className="caps">{start.toFormat("h:mm a")} – {end!.toFormat("h:mm a")} · {hours} hrs</p>
           {step > 1 && <button className="textlink" onClick={() => go(1)}>Change date or time</button>}
         </>
       ) : (
@@ -219,7 +219,6 @@ export function BookingFlow({ demo }: { demo: boolean }) {
         {q.requested.map((a) => (
           <p key={a.id} className="muted"><span>{a.title}</span><span>on request</span></p>
         ))}
-        {step === 1 && <p className="muted"><span>Add-ons</span><span>next step</span></p>}
         {step === 3 && <p className="muted"><span>Sales tax</span><span>TBD</span></p>}
       </div>
       <hr className="divider" style={{ background: "var(--line)" }} />
@@ -245,11 +244,10 @@ export function BookingFlow({ demo }: { demo: boolean }) {
           ? `*You’ll finish on Stripe’s secure checkout. Card details never touch this site. Your time is held for ${STUDIO.holdMinutes} minutes.`
           : step === 2
             ? "*Nothing is charged yet. You can change add-ons until you pay."
-            : `*Nothing is charged yet. Your time is held for ${STUDIO.holdMinutes} minutes once you reach payment.`}
+            : "Nothing is charged yet."}
       </p>
       {error && step === 3 && <p className="notice error" role="alert">{error}</p>}
-      <hr className="divider" style={{ background: "var(--line)" }} />
-      {step === 1 && <Link href="/contact" className="textlink">Planning a large production or event? Send an inquiry instead ↗</Link>}
+      {step === 1 && <Link href="/contact" className={`textlink ${s.fine}`}>Large production or event? Send an inquiry ↗</Link>}
       {step === 2 && <button className="textlink" onClick={() => go(1)}>← Back to date &amp; time</button>}
       {step === 3 && start && (
         <p className="small">Free cancellation until {start.minus({ hours: STUDIO.cancelWindowHours }).toFormat("ccc, LLL d 'at' h:mm a")}.</p>
@@ -267,7 +265,6 @@ export function BookingFlow({ demo }: { demo: boolean }) {
       {/* Compact head: title and progress share one band so the whole first step fits on one screen. */}
       <section className={`wrap ${s.head}`}>
         <div className={s.headText}>
-          <p className="kicker">THE BAKERY / BOOK THE STUDIO</p>
           <h1 className={s.title}>{INTRO[step].title}</h1>
           <p className={s.lede}>{INTRO[step].text}</p>
         </div>
@@ -306,10 +303,8 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                   </div>
                 </div>
                 <ul className={s.legend}>
-                  <li><i className={s.lgOpen} />OPEN</li>
                   <li><i className={s.lgLimited} />LIMITED</li>
                   <li><i className={s.lgBooked} />FULLY BOOKED</li>
-                  <li><i className={s.lgSelected} />YOUR DATE</li>
                 </ul>
                 <div className={s.grid} role="grid" aria-label={month.toFormat("LLLL yyyy")}>
                   <div className={s.row} role="row">
@@ -343,7 +338,6 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                     </div>
                   ))}
                 </div>
-                <p className={s.note}>Live availability in San Diego time. Fully booked days can’t be selected.</p>
               </section>
 
               <div className={s.pickSide}>
@@ -358,14 +352,16 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                   {start && <p className={s.range}>{start.toFormat("h:mm a")} – {end!.toFormat("h:mm a")}</p>}
                 </div>
                 <p className={s.note}>
-                  {STUDIO.minHours}-hour minimum · {Math.round(STUDIO.discountRate * 100)}% off studio time at {STUDIO.discountHours}+ hours.
+                  {STUDIO.minHours}-hour minimum · {Math.round(STUDIO.discountRate * 100)}% off at {STUDIO.discountHours}+ hours
+                  {nudge && (
+                    <>
+                      {" · "}
+                      <button className={`textlink ${s.noteLink}`} onClick={() => setHours(STUDIO.discountHours)}>
+                        save {formatMoney(nudge.savingCents)} with {STUDIO.discountHours} hrs
+                      </button>
+                    </>
+                  )}
                 </p>
-                {nudge && (
-                  <p className={s.nudge}>
-                    Add {nudge.extraHours} more {nudge.extraHours === 1 ? "hour" : "hours"} and save {formatMoney(nudge.savingCents)}.{" "}
-                    <button className="textlink" onClick={() => setHours(STUDIO.discountHours)}>Make it {STUDIO.discountHours} hrs →</button>
-                  </p>
-                )}
                 {error && <p className="notice error" role="alert">{error}</p>}
               </section>
               <section className={s.block} aria-labelledby="b-time">
@@ -398,7 +394,6 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                     })}
                   </div>
                 )}
-                <p className={s.note}>Greyed-out times are taken or can’t fit {hours} hours. A {STUDIO.resetMinutes}-minute reset follows every booking.</p>
               </section>
 
               </div>

@@ -1,10 +1,10 @@
 .demo { background: var(--yellow); border-bottom: 1px solid var(--ink); padding: 6px var(--gutter); font-size: 13px; text-align: center; }
 
 /* Head: title + progress on one band */
-.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 56px; align-items: end; padding-top: 28px; }
-.headText { display: grid; gap: 8px; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 64px; align-items: end; padding-top: 48px; }
+.headText { display: grid; gap: 12px; }
 .title { font-family: var(--font-display); font-weight: 500; font-size: clamp(40px, 4.2vw, 64px); line-height: 0.95; letter-spacing: -0.03em; }
-.lede { font-size: 16px; line-height: 1.25; max-width: 520px; }
+.lede { font-size: 18px; line-height: 1.25; max-width: 520px; color: var(--muted); }
 
 /* Progress */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -18,12 +18,13 @@
 .current .stepName { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; }
 
 /* Body */
-.body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; padding-top: 28px; padding-bottom: 96px; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; align-items: start; padding-top: 48px; padding-bottom: 112px; }
 .main { display: grid; gap: 56px; min-width: 0; }
 /* Step 1: calendar | start time + length, side by side so nothing hides below the fold. */
-.pick { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.pickSide { display: grid; gap: 28px; min-width: 0; }
-.pick .block { gap: 12px; }
+.pick { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.pickSide { display: grid; gap: 44px; min-width: 0; }
+.pick .block { gap: 16px; }
+.noteLink { font-size: inherit; color: var(--ink); }
 .pickSide .toolbar { align-items: baseline; }
 .range { font-family: var(--font-display); font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; }
 .waiting { border: 1px dashed var(--line); padding: 28px 20px; font-size: 16px; color: var(--muted); }
@@ -64,7 +65,7 @@
 .loading { background: var(--cell); color: var(--line); cursor: wait; }
 
 /* Time slots */
-.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .slot { all: unset; box-sizing: border-box; height: 40px; padding: 0 10px; white-space: nowrap; display: flex; flex-direction: column; justify-content: center; gap: 1px; border: 1px solid var(--line); background: var(--cell); cursor: pointer; font-size: 15px; line-height: 1.15; }
 .slot small { font-size: 10px; letter-spacing: 0.04em; min-height: 11px; }
 .slot:hover:not(:disabled) { border-color: var(--ink); }
@@ -85,7 +86,7 @@
 .nudge { justify-self: start; background: var(--yellow); border: 1px solid var(--ink); padding: 8px 12px; font-size: 14px; }
 
 /* Summary */
-.summary { position: sticky; top: 88px; border: 1px solid var(--line); padding: 20px; display: grid; gap: 14px; background: var(--bg); }
+.summary { position: sticky; top: 96px; border: 1px solid var(--line); padding: 24px; display: grid; gap: 18px; background: var(--bg); }
 .summaryLabel { font-size: 13px; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; }
 .swatch { width: 10px; height: 10px; background: var(--pink); display: inline-block; }
 .summaryDate { font-family: var(--font-display); font-size: 34px; line-height: 0.96; letter-spacing: -0.03em; }
