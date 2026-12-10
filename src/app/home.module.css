@@ -5,12 +5,16 @@
 .heroPhoto { position: relative; height: clamp(420px, 41vw, 590px); overflow: hidden; background: var(--off); }
 .heroPhoto > img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .eventBox {
-  position: absolute; top: 0; left: 0; width: min(864px, 60%); height: 181px; background: var(--yellow-2);
-  display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink);
+  position: absolute; top: 0; left: 0; width: min(864px, 60%); height: 181px;
+  /* Dotted rules: round 2px dots every 6px (Figma comment). */
+  --dots-h: radial-gradient(circle, var(--ink) 0.9px, transparent 1.3px) left top / 6px 2px repeat-x;
+  --dots-v: radial-gradient(circle, var(--ink) 0.9px, transparent 1.3px) right top / 2px 6px repeat-y;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--dots-h), var(--yellow-2);
   font-size: 20px; line-height: 0.8; text-transform: lowercase; color: var(--ink-2);
 }
-.eventBox > div { padding: 26px 29px; border-right: 1px solid var(--ink); }
-.eventBox > div:last-child { border-right: 0; }
+.eventBox > div { padding: 26px 29px; background: var(--dots-v); }
+.eventBox > div:last-child { background: none; }
 .eventDates { margin-top: 18px; line-height: 1; }
 .bookBar { position: absolute; right: 0; bottom: 0; width: min(576px, 100%); height: 63px; display: flex; background: var(--pink-2); text-transform: lowercase; font-size: 20px; line-height: 0.95; color: var(--ink-2); }
 .bookBarText { flex: 1; display: flex; align-items: center; padding: 0 24px 0 39px; text-decoration: none; }
@@ -30,7 +34,7 @@
 .arena { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 64px 0 0; }
 /* Physics mode: shapes are placed by the simulation (see three-ways.tsx). */
 /* The arena fills the whole pink section, behind the heading, so shapes fall in from its top edge. */
-.waysPhysics { position: relative; height: calc(clamp(500px, 38vw, 620px) + 170px); }
+.waysPhysics { position: relative; height: calc(clamp(520px, 40vw, 680px) + 170px); }
 .waysPhysics > :global(.wrap) { position: relative; z-index: 2; pointer-events: none; }
 .physics { display: block; position: absolute; inset: 0; height: auto; padding: 0; margin: 0; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 .physics.grabbing { cursor: grabbing; }

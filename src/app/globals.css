@@ -148,7 +148,16 @@ main { display: block; }
 /* ---------------------------------------------------------- footer */
 .site-footer { background: var(--brown); color: var(--bg); border-top: 1px solid rgba(245, 247, 235, 0.35); }
 .site-footer .inner { display: grid; grid-template-columns: 1fr 310px 240px; gap: 24px; padding-top: 48px; padding-bottom: 48px; min-height: 247px; }
-.site-footer .icon { width: 105px; height: 105px; }
+.site-footer .icon { width: 105px; height: 105px; display: block; }
+/* Footer logo: the two halves of the B spin in opposite directions and land back in place. */
+.bakery-icon { color: var(--bg); overflow: visible; }
+.bakery-icon .half { transform-box: view-box; }
+.bakery-icon .half-top { transform-origin: 52px 32px; }
+.bakery-icon .half-bottom { transform-origin: 52px 76px; }
+.bakery-icon.spinning .half-top { animation: icon-spin-ccw 1.2s cubic-bezier(0.6, 0, 0.3, 1); }
+.bakery-icon.spinning .half-bottom { animation: icon-spin-cw 1.2s cubic-bezier(0.6, 0, 0.3, 1); }
+@keyframes icon-spin-ccw { 0% { transform: rotate(0); } 82% { transform: rotate(-372deg); } 100% { transform: rotate(-360deg); } }
+@keyframes icon-spin-cw { 0% { transform: rotate(0); } 82% { transform: rotate(372deg); } 100% { transform: rotate(360deg); } }
 .site-footer h2 { font-size: 13px; font-weight: 400; text-transform: lowercase; line-height: 1.15; margin-bottom: 14px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; font-size: 20px; line-height: 1.25; text-transform: lowercase; }
 .site-footer li { display: inline; }
@@ -208,3 +217,16 @@ main { display: block; }
   .menu-overlay .close { top: 20px; left: 20px; width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------------------------------------------------------- text mask-in (see text-reveal.tsx) */
+/* The heading rises out from behind its own bottom edge: it moves up by its height while the
+   clip shrinks by the same amount, so the "mask" stays put where the text ends up. */
+.reveal-on :is(h1, h2, .eyebrow, .display-xl, .display-l):not([data-reveal="in"]):not([data-reveal="done"]):not(.site-header *):not([data-no-reveal] *) {
+  transform: translateY(100%);
+  clip-path: inset(0 -0.2em 100% -0.2em);
+}
+.reveal-on [data-reveal="in"] {
+  transform: none;
+  clip-path: inset(0 -0.2em -0.3em -0.2em);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}

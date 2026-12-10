@@ -17,7 +17,7 @@
   width: 100%; height: 100%; border: 0; display: block;
   /* Turns the OpenStreetMap tiles into pure black line work, then multiplies it onto the
      same pink as the "view map" tab: land and water go pink, streets and labels stay black. */
-  filter: grayscale(1) brightness(0.69) contrast(11);
+  filter: grayscale(1) brightness(0.78) contrast(5);
   mix-blend-mode: multiply;
 }
 .mapCaption { background: var(--pink-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 24px; border-top: 1px solid var(--ink); }

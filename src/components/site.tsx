@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { NAV, FOOTER_EXPLORE, IMAGES } from "@/content/site";
 import { HeaderClient } from "./header-client";
+import { FooterIcon } from "./footer-icon";
 
 export function SiteHeader({ variant = "default" }: { variant?: "default" | "red" | "overlay" }) {
   return <HeaderClient variant={variant} nav={NAV} />;
@@ -14,7 +15,7 @@ export function SiteFooter() {
       <div className="wrap inner">
         <div className="brand">
           <Link href="/" aria-label="The Bakery home">
-            <img className="icon" src="/brand/icon-light.svg" alt="" width={105} height={105} />
+            <FooterIcon />
           </Link>
         </div>
         <div>

@@ -87,7 +87,7 @@ function run(M: typeof Matter, arena: HTMLElement, els: HTMLElement[]): () => vo
   arena.classList.add(styles.physics);
   const W = arena.clientWidth;
   const H = arena.clientHeight;
-  const size = Math.min(458, W * 0.3, H * 0.8);
+  const size = Math.min(540, W * 0.31, H * 0.78);
   const half = size / 2;
 
   const engine = Engine.create({ gravity: { x: 0, y: 1, scale: 0.0012 } });
