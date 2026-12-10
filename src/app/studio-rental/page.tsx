@@ -35,13 +35,15 @@ export default function RentalPage() {
           <h2 className="display-l">Choose the time you need.</h2>
           <Action href="/book">Check availability</Action>
         </div>
+        {/* Same language as the home page's numbered steps: dashed grid, big figures,
+            and each cell fills with its colour on hover. */}
         <div className={s.cards}>
           {RENTAL.options.map((o) => (
-            <article key={o.kicker} className={s.card} style={{ background: o.color }}>
-              <p className={s.cardKicker}>{o.kicker}</p>
-              <p className="display-m">{o.price}</p>
-              <p className="lead body-r" style={{ marginTop: 43 }}>{o.text}</p>
-              <hr className="divider" style={{ margin: "24px 0 19px" }} />
+            <article key={o.kicker} className={s.card} style={{ ["--tone" as string]: o.color }}>
+              <p className={s.cardKicker}><span className={s.swatch} aria-hidden />{o.kicker}</p>
+              <p className={`numeral ${s.price}`}>{o.price}</p>
+              <p className={s.unit}>{o.unit}</p>
+              <p className="lead body-r" style={{ marginTop: 28 }}>{o.text}</p>
               <ul className={s.cardList}>
                 {o.list.map((l) => <li key={l}>{l}</li>)}
               </ul>

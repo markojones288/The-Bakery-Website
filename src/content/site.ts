@@ -111,7 +111,8 @@ export const RENTAL = {
   options: [
     {
       kicker: "Hourly rental",
-      price: "$95/hr",
+      price: "$95",
+      unit: "per hour",
       text: "Flexible hourly booking with a 2-hour minimum.",
       color: "var(--blue)",
       list: [
@@ -123,7 +124,8 @@ export const RENTAL = {
     },
     {
       kicker: "Paid lighting add-ons",
-      price: "Flat fees",
+      price: "$25–55",
+      unit: "flat fee per kit",
       text: "Optional lighting kits available for an additional fee.",
       color: "var(--yellow)",
       list: [
@@ -136,7 +138,8 @@ export const RENTAL = {
     },
     {
       kicker: "Other add-ons",
-      price: "Flat fees",
+      price: "$25",
+      unit: "flat fee each",
       text: "Additional options for paper and projection.",
       color: "var(--green)",
       list: ["Seamless paper backdrop — $25 flat fee", "4k DLP projector — $25 flat fee"],

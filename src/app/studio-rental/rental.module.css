@@ -6,10 +6,24 @@
 
 .options { padding-top: 72px; padding-bottom: 72px; }
 .optionsHead { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 19px; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
-.card { padding: 28px; min-height: 401px; }
-.cardKicker { font-size: 20px; line-height: 1; letter-spacing: -0.03em; margin-bottom: 15px; }
-.cardList { list-style: none; padding: 0; margin: 0; font-weight: 400; font-size: 16px; line-height: 1.25; }
+.cards {
+  --dash-h: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px);
+  --dash-v: repeating-linear-gradient(180deg, var(--ink) 0 8px, transparent 8px 14px);
+  display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px;
+  background: var(--dash-h) top left / 100% 1px no-repeat, var(--dash-h) bottom left / 100% 1px no-repeat,
+    var(--dash-v) top left / 1px 100% no-repeat, var(--dash-v) top right / 1px 100% no-repeat;
+}
+.card { padding: 26px 34px 40px; display: grid; align-content: start; background: var(--dash-v) top right / 1px 100% no-repeat; transition: background-color 0.35s ease; }
+.card:last-child { background-image: none; }
+/* Fills with its colour on hover, like the home page steps. */
+.card:hover { background-color: var(--tone); }
+.cardKicker { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 1; letter-spacing: -0.03em; }
+.swatch { width: 14px; height: 14px; flex: none; background: var(--tone); outline: 1px solid var(--ink); transition: transform 0.35s ease; }
+.card:hover .swatch { transform: rotate(45deg); }
+.price { margin-top: 22px; white-space: nowrap; line-height: 1; }
+.unit { font-size: 16px; margin-top: 8px; text-transform: lowercase; }
+.cardList { list-style: none; padding: 19px 0 0; margin: 24px 0 0; font-weight: 400; font-size: 16px; line-height: 1.25; display: grid; gap: 8px;
+  background: var(--dash-h) top left / 100% 1px no-repeat; }
 .footnote { font-weight: 400; font-size: 16px; text-align: center; margin-top: 29px; }
 
 .details { border-top: 1px dashed var(--ink); padding-top: 40px; padding-bottom: 136px; }
@@ -20,6 +34,8 @@
 
 @media (max-width: 1100px) {
   .cards { grid-template-columns: 1fr; }
+  .card, .card:last-child { background: var(--dash-h) bottom left / 100% 1px no-repeat; }
+  .card:hover { background-color: var(--tone); }
   .detailsGrid { grid-template-columns: 1fr 1fr; }
   .detailsHead { grid-column: 1 / -1; grid-row: auto; }
   .detail:nth-of-type(2) { grid-row: auto; grid-column: auto; }
