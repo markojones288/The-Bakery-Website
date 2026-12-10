@@ -37,7 +37,7 @@ export function MapTab() {
           <div className={s.mapCaption}>
             <p className="display-s">Barrio Logan, San Diego</p>
             <p className="small">Exact address — TBD. Arrival details are emailed the day before your booking.</p>
-            <a className="action pink" href={DIRECTIONS} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+            <a className="action dark" href={DIRECTIONS} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
               <span>Get directions</span>
               <span className="arrow" aria-hidden>↗</span>
             </a>

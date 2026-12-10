@@ -46,6 +46,7 @@ export function ThreeWays({ ways }: { ways: Way[] }) {
         cleanup = null;
         started = false;
         arena.classList.remove(s.physics);
+        arena.parentElement?.classList.remove(s.waysPhysics);
         shapeRefs.current.forEach((el) => el && (el.style.transform = ""));
         const r = arena.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) start();
@@ -80,6 +81,10 @@ export function ThreeWays({ ways }: { ways: Way[] }) {
 
 function run(M: typeof Matter, arena: HTMLElement, els: HTMLElement[]): () => void {
   const { Engine, Runner, Bodies, Composite, Mouse, MouseConstraint, Body, Events } = M;
+  // The arena covers the whole pink section (heading included), so nothing masks the shapes.
+  const section = arena.parentElement;
+  section?.classList.add(styles.waysPhysics);
+  arena.classList.add(styles.physics);
   const W = arena.clientWidth;
   const H = arena.clientHeight;
   const size = Math.min(458, W * 0.3, H * 0.8);
@@ -89,9 +94,10 @@ function run(M: typeof Matter, arena: HTMLElement, els: HTMLElement[]): () => vo
   const opts = { restitution: 0.25, friction: 0.5, frictionAir: 0.012, density: 0.0016 };
   const xs = [W / 6, W / 2, (5 * W) / 6];
   const bodies = [
-    Bodies.circle(xs[0], -half - 40, half, opts),
-    Bodies.rectangle(xs[1], -size * 1.1, size, size, opts),
-    Bodies.rectangle(xs[2], -size * 1.6, size, size, { ...opts, chamfer: { radius: [half, 0, 0, half] } }),
+    // Start just above the pink section's top edge so they drop into view straight away.
+    Bodies.circle(xs[0], -half - 10, half, opts),
+    Bodies.rectangle(xs[1], -half - 110, size, size, opts),
+    Bodies.rectangle(xs[2], -half - 210, size, size, { ...opts, chamfer: { radius: [half, 0, 0, half] } }),
   ];
   bodies.forEach((b, i) => Body.setAngle(b, (TILT[i] * Math.PI) / 180));
 
@@ -125,7 +131,6 @@ function run(M: typeof Matter, arena: HTMLElement, els: HTMLElement[]): () => vo
   Events.on(drag, "startdrag", () => arena.classList.add(styles.grabbing));
   Events.on(drag, "enddrag", () => arena.classList.remove(styles.grabbing));
 
-  arena.classList.add(styles.physics);
   els.forEach((el) => {
     el.style.width = `${size}px`;
     el.style.height = `${size}px`;
@@ -153,6 +158,7 @@ function run(M: typeof Matter, arena: HTMLElement, els: HTMLElement[]): () => vo
       me.element.removeEventListener(ev, me[fn]);
     }
     arena.classList.remove(styles.physics, styles.grabbing);
+    section?.classList.remove(styles.waysPhysics);
     arena.removeEventListener("mousedown", onDown);
     window.removeEventListener("mousemove", onMove);
     arena.removeEventListener("click", onClick, true);

@@ -1,13 +1,14 @@
 .top { background: var(--red-2); padding-bottom: 144px; overflow: hidden; }
-.intro { display: grid; grid-template-columns: minmax(0, 800px) 496px; justify-content: space-between; gap: 32px; padding-top: 166px; }
+.intro { display: grid; grid-template-columns: minmax(0, 800px) 496px; justify-content: space-between; gap: 32px; padding-top: clamp(56px, 8vh, 166px); }
 .introText { font-family: var(--font-alt); font-weight: 400; font-size: 20px; line-height: 1.25; padding-top: 18px; }
-.circles { margin-top: 110px; overflow: hidden; }
+/* Sized off the window height so the full row of circles is visible on first view. */
+.circles { margin-top: clamp(32px, 5vh, 110px); overflow: hidden; }
 .track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
 .circles:hover .track { animation-play-state: paused; }
 .track img { flex: none; margin-right: 8px; }
 @keyframes marquee { from { transform: translateX(-365px); } to { transform: translateX(calc(-50% - 365px)); } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(-365px); } }
-.circles img { width: 508px; height: 508px; object-fit: cover; }
+.circles img { width: clamp(320px, calc(100svh - 340px), 508px); height: clamp(320px, calc(100svh - 340px), 508px); object-fit: cover; }
 .round { border-radius: 50%; }
 .square { border-radius: 0; }
 .bowl { border-radius: 0 0 400px 400px; }
