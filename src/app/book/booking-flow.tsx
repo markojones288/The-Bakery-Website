@@ -264,15 +264,13 @@ export function BookingFlow({ demo }: { demo: boolean }) {
           Demo mode: no database or payment keys are set, so bookings are kept in memory and no card is charged.
         </div>
       )}
-      <section className="wrap page-intro">
-        <p className="kicker">THE BAKERY / BOOK THE STUDIO</p>
-        <div className="cols" style={{ alignItems: "end" }}>
-          <h1 className="display-xl">{INTRO[step].title}</h1>
-          <p className="lead" style={{ maxWidth: 454 }}>{INTRO[step].text}</p>
+      {/* Compact head: title and progress share one band so the whole first step fits on one screen. */}
+      <section className={`wrap ${s.head}`}>
+        <div className={s.headText}>
+          <p className="kicker">THE BAKERY / BOOK THE STUDIO</p>
+          <h1 className={s.title}>{INTRO[step].title}</h1>
+          <p className={s.lede}>{INTRO[step].text}</p>
         </div>
-      </section>
-
-      <div className="wrap">
         <ol className={s.steps} aria-label="Progress">
           {STEP_NAMES.map((name, i) => {
             const n = i + 1;
@@ -288,19 +286,19 @@ export function BookingFlow({ demo }: { demo: boolean }) {
             );
           })}
         </ol>
-      </div>
+      </section>
 
       {notice && <div className="wrap" style={{ marginTop: 32 }}><p className="notice">{notice}</p></div>}
 
       <div className={`wrap ${s.body}`}>
-        <div className={s.main}>
+        <div className={`${s.main} ${step === 1 ? s.pick : ""}`}>
           {step === 1 && (
             <>
               <section className={s.block} aria-labelledby="b-date">
                 <div className={s.toolbar}>
                   <div>
                     <p className="caps">01 / CHOOSE A DATE</p>
-                    <h2 id="b-date" className="display-l" style={{ marginTop: 8 }}>{month.toFormat("LLLL yyyy")}</h2>
+                    <h2 id="b-date" className="display-m" style={{ marginTop: 6 }}>{month.toFormat("LLLL yyyy")}</h2>
                   </div>
                   <div className={s.monthNav}>
                     <button aria-label="Previous month" disabled={!canPrev} onClick={() => setMonth(month.minus({ months: 1 }))}>←</button>
@@ -348,16 +346,38 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                 <p className={s.note}>Live availability in San Diego time. Fully booked days can’t be selected.</p>
               </section>
 
+              <div className={s.pickSide}>
+              <section className={s.block} aria-labelledby="b-len">
+                <h2 id="b-len" className="caps">02 / HOW LONG</h2>
+                <div className={s.duration}>
+                  <div className={s.stepper}>
+                    <button aria-label="Fewer hours" disabled={hours <= STUDIO.minHours} onClick={() => setHours(hours - 1)}>−</button>
+                    <output aria-live="polite">{hours} hours</output>
+                    <button aria-label="More hours" disabled={hours >= STUDIO.maxHours} onClick={() => setHours(hours + 1)}>+</button>
+                  </div>
+                  {start && <p className={s.range}>{start.toFormat("h:mm a")} – {end!.toFormat("h:mm a")}</p>}
+                </div>
+                <p className={s.note}>
+                  {STUDIO.minHours}-hour minimum · {Math.round(STUDIO.discountRate * 100)}% off studio time at {STUDIO.discountHours}+ hours.
+                </p>
+                {nudge && (
+                  <p className={s.nudge}>
+                    Add {nudge.extraHours} more {nudge.extraHours === 1 ? "hour" : "hours"} and save {formatMoney(nudge.savingCents)}.{" "}
+                    <button className="textlink" onClick={() => setHours(STUDIO.discountHours)}>Make it {STUDIO.discountHours} hrs →</button>
+                  </p>
+                )}
+                {error && <p className="notice error" role="alert">{error}</p>}
+              </section>
               <section className={s.block} aria-labelledby="b-time">
-                <p className="caps">02 / CHOOSE A START TIME</p>
                 <div className={s.toolbar}>
-                  <h2 id="b-time" className="display-m">{date ? DateTime.fromISO(date, { zone: tz }).toFormat("cccc, LLLL d") : "Pick a date first"}</h2>
+                  <h2 id="b-time" className="caps">03 / START TIME{date ? ` — ${DateTime.fromISO(date, { zone: tz }).toFormat("cccc, LLLL d")}` : ""}</h2>
                   {date && (
                     <button className="textlink" onClick={() => setOvernight(!overnight)}>
                       {overnight ? "Hide overnight hours ↑" : "Show overnight hours ↓"}
                     </button>
                   )}
                 </div>
+                {!date && <p className={s.waiting}>Pick a date on the calendar to see open start times.</p>}
                 {date && (
                   <div className={s.slots} aria-busy={loadingDay}>
                     {visibleHours.map((c) => {
@@ -378,32 +398,10 @@ export function BookingFlow({ demo }: { demo: boolean }) {
                     })}
                   </div>
                 )}
-                <p className={s.note}>A {STUDIO.resetMinutes}-minute reset is held after every booking for cleaning. Greyed-out times can’t fit a {hours}-hour booking.</p>
+                <p className={s.note}>Greyed-out times are taken or can’t fit {hours} hours. A {STUDIO.resetMinutes}-minute reset follows every booking.</p>
               </section>
 
-              <section className={s.block} aria-labelledby="b-len">
-                <p id="b-len" className="caps">03 / HOW LONG</p>
-                <div className={s.duration}>
-                  <div className={s.stepper}>
-                    <button aria-label="Fewer hours" disabled={hours <= STUDIO.minHours} onClick={() => setHours(hours - 1)}>−</button>
-                    <output aria-live="polite">{hours} hours</output>
-                    <button aria-label="More hours" disabled={hours >= STUDIO.maxHours} onClick={() => setHours(hours + 1)}>+</button>
-                  </div>
-                  <div>
-                    <p className="display-s">{start ? `${start.toFormat("h:mm a")} – ${end!.toFormat("h:mm a")}` : `${hours} hours`}</p>
-                    <p className="muted body-r" style={{ marginTop: 6 }}>
-                      {STUDIO.minHours}-hour minimum. Book {STUDIO.discountHours} hours or more and studio time is {Math.round(STUDIO.discountRate * 100)}% off.
-                    </p>
-                  </div>
-                </div>
-                {nudge && (
-                  <p className={s.nudge}>
-                    Add {nudge.extraHours} more {nudge.extraHours === 1 ? "hour" : "hours"} and save {formatMoney(nudge.savingCents)}.{" "}
-                    <button className="textlink" onClick={() => setHours(STUDIO.discountHours)}>Make it {STUDIO.discountHours} hrs →</button>
-                  </p>
-                )}
-                {error && <p className="notice error" role="alert">{error}</p>}
-              </section>
+              </div>
             </>
           )}
 

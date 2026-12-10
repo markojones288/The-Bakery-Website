@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 export default function BookPage() {
   return (
     <PageShell>
-      <div style={{ height: 78 }} />
       <BookingFlow demo={isDemo} />
     </PageShell>
   );
