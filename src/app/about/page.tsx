@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Action, PageShell, PhotoBandWithHost } from "@/components/site";
 import { ABOUT, IMAGES } from "@/content/site";
+import { MapTab } from "./map-tab";
 import s from "./about.module.css";
 
 const DOTS: [number, number, string][] = [
@@ -28,10 +29,7 @@ export default function AboutPage() {
               <p key={p} className={s.panelText}>{p}</p>
             ))}
           </div>
-          <a className={s.mapTab} href="#map">
-            <span>view map</span>
-            <span aria-hidden>›</span>
-          </a>
+          <MapTab />
         </div>
       </section>
 

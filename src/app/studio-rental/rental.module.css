@@ -1,7 +1,8 @@
 .gallery { position: relative; height: clamp(280px, 33vw, 480px); overflow: hidden; background: var(--off); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .galleryBtn { position: absolute; right: 0; bottom: 0; width: 223px; height: 63px; background: var(--red); display: grid; place-items: center; text-decoration: none; font-size: 20px; text-transform: lowercase; color: var(--ink-2); }
-.galleryBtn:hover { text-decoration: underline; }
+.galleryBtn { transition: border-radius 0.45s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.galleryBtn:hover { border-radius: 300px 0 0 300px; }
 
 .options { padding-top: 72px; padding-bottom: 72px; }
 .optionsHead { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 19px; }

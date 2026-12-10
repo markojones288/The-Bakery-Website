@@ -1,7 +1,12 @@
 .top { background: var(--red-2); padding-bottom: 144px; overflow: hidden; }
 .intro { display: grid; grid-template-columns: minmax(0, 800px) 496px; justify-content: space-between; gap: 32px; padding-top: 166px; }
 .introText { font-family: var(--font-alt); font-weight: 400; font-size: 20px; line-height: 1.25; padding-top: 18px; }
-.circles { display: grid; grid-auto-flow: column; grid-auto-columns: 508px; gap: 8px; margin-top: 110px; margin-left: -365px; }
+.circles { margin-top: 110px; overflow: hidden; }
+.track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.circles:hover .track { animation-play-state: paused; }
+.track img { flex: none; margin-right: 8px; }
+@keyframes marquee { from { transform: translateX(-365px); } to { transform: translateX(calc(-50% - 365px)); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(-365px); } }
 .circles img { width: 508px; height: 508px; object-fit: cover; }
 .round { border-radius: 50%; }
 .square { border-radius: 0; }
@@ -17,12 +22,16 @@
 .planGrid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px dashed var(--ink); }
 .planGrid li { padding: 32px 34px 48px; display: grid; gap: 14px; align-content: start; border-right: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); }
 .planGrid li:nth-child(2n) { border-right: 0; }
+.planGrid li { transition: background-color 0.35s ease; }
+.planGrid li:nth-child(1):hover { background: var(--yellow); }
+.planGrid li:nth-child(2):hover { background: var(--pink-2); }
+.planGrid li:nth-child(3):hover { background: var(--green); }
+.planGrid li:nth-child(4):hover { background: var(--teal); }
 .planGrid li:nth-last-child(-n + 2) { border-bottom: 0; }
 
 @media (max-width: 1100px) {
   .intro, .plan { grid-template-columns: 1fr; }
   .plan { gap: 40px; }
-  .circles { grid-auto-columns: 300px; margin-left: -120px; }
   .circles img { width: 300px; height: 300px; }
   .masonry { columns: 2; }
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Action, PageShell } from "@/components/site";
 import { HOME, IMAGES } from "@/content/site";
+import { ThreeWays } from "./three-ways";
 import s from "./home.module.css";
 
 export default function HomePage() {
@@ -55,17 +56,7 @@ export default function HomePage() {
           <p className="eyebrow">HOW TO USE THE SPACE</p>
           <h2 className="display-l" style={{ marginTop: 22 }}>three ways to use the bakery.</h2>
         </div>
-        <div className={s.waysRow}>
-          {HOME.ways.map((w, i) => (
-            <article key={w.title} className={`${s.way} ${s[`way${i}`]}`}>
-              <div className={s.wayInner}>
-                <h3 className={s.wayTitle}>{w.title}</h3>
-                <p className={s.wayText}>{w.text}</p>
-                <Link href={w.link.href} className={s.wayLink}>{w.link.label}</Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ThreeWays ways={HOME.ways} />
       </section>
 
       <section className={`wrap ${s.why}`}>

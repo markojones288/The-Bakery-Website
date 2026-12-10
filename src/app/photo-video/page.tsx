@@ -31,10 +31,23 @@ export default function GalleryPage() {
           <h1 className="display-xl">our gallery</h1>
           <p className={s.introText}>{GALLERY.intro}</p>
         </div>
+        {/* Endless horizontal scroll (Figma comment). The set repeats 4x so the loop never shows a gap. */}
         <div className={s.circles}>
-          {circles.map((c, i) => (
-            <Image key={i} src={c.src} alt={c.alt} className={c.shape} sizes="(max-width: 1100px) 300px, 508px" priority={i < 2} />
-          ))}
+          <div className={s.track}>
+            {[0, 1, 2, 3].flatMap((copy) =>
+              circles.map((c, i) => (
+                <Image
+                  key={`${copy}-${i}`}
+                  src={c.src}
+                  alt={copy === 0 ? c.alt : ""}
+                  aria-hidden={copy > 0}
+                  className={c.shape}
+                  sizes="(max-width: 1100px) 300px, 508px"
+                  priority={copy === 0 && i < 2}
+                />
+              )),
+            )}
+          </div>
         </div>
       </section>
 

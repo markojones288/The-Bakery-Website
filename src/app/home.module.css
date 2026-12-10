@@ -14,7 +14,8 @@
 .eventDates { margin-top: 18px; line-height: 1; }
 .bookBar { position: absolute; right: 0; bottom: 0; width: min(576px, 100%); height: 63px; display: flex; background: var(--pink-2); text-transform: lowercase; font-size: 20px; line-height: 0.95; color: var(--ink-2); }
 .bookBarText { flex: 1; display: flex; align-items: center; padding: 0 24px 0 39px; text-decoration: none; }
-.bookBarBtn { width: 223px; background: var(--red); display: grid; place-items: center; text-decoration: none; }
+.bookBarBtn { width: 223px; background: var(--red); display: grid; place-items: center; text-decoration: none; transition: border-radius 0.45s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.bookBarBtn:hover { border-radius: 0 300px 300px 0; }
 .bookBar a:hover { text-decoration: underline; }
 
 /* The space */
@@ -24,8 +25,16 @@
 .spaceImg { justify-self: end; height: auto; width: clamp(280px, 30vw, 720px); aspect-ratio: 438 / 249; object-fit: cover; opacity: 0.8; mix-blend-mode: darken; }
 
 /* Three ways */
-.ways { background: var(--pink-2); padding: 30px 0 64px; overflow: hidden; }
-.waysRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 64px 0 0; }
+.ways { background: var(--pink-2); padding: 30px 0 0; overflow: hidden; }
+.ways .arena:not(.physics) { padding-bottom: 64px; }
+.arena { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 64px 0 0; }
+/* Physics mode: shapes are placed by the simulation (see three-ways.tsx). */
+.physics { display: block; height: clamp(500px, 38vw, 620px); padding: 0; margin-top: 24px; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.physics.grabbing { cursor: grabbing; }
+.physics .way { position: absolute; left: 0; top: 0; transform: translate(-200vw, 0); will-change: transform; }
+.grabbing { }
+.dragHint { display: none; position: absolute; top: 0; right: var(--gutter); font-size: 13px; text-transform: lowercase; pointer-events: none; }
+.physics .dragHint { display: block; }
 .way { aspect-ratio: 1; width: min(458px, 100%); justify-self: center; background: var(--bg); display: grid; place-items: center; text-align: center; }
 .way0 { border-radius: 50%; transform: rotate(-7.95deg); }
 .way1 { transform: rotate(11.61deg); }
@@ -56,6 +65,11 @@
 .stepGrid { list-style: none; padding: 0; margin: 100px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px dashed var(--ink); border-bottom: 0; }
 .stepGrid li { padding: 0 34px 40px; border-right: 1px dashed var(--ink); display: grid; gap: 14px; align-content: start; }
 .stepGrid li:last-child { border-right: 0; }
+/* Each step takes a brand colour on hover (Figma comment). */
+.stepGrid li { transition: background-color 0.35s ease; }
+.stepGrid li:nth-child(1):hover { background: var(--yellow); }
+.stepGrid li:nth-child(2):hover { background: var(--pink-2); }
+.stepGrid li:nth-child(3):hover { background: var(--green); }
 .stepGrid .numeral, .stepGrid :global(.numeral) { margin-top: 10px; }
 
 /* Conversation card */
@@ -68,7 +82,7 @@
   .whyGrid { grid-template-columns: 1fr; }
   .whyImg { height: auto; }
   .whyImg img { width: 100%; height: 420px; }
-  .waysRow { grid-template-columns: 1fr; gap: 48px; padding: 48px var(--gutter) 0; }
+  .arena { grid-template-columns: 1fr; gap: 48px; padding: 48px var(--gutter) 0; }
   .way { width: min(458px, 90vw); }
 }
 @media (max-width: 760px) {
