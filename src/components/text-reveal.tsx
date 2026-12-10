@@ -25,15 +25,18 @@ export function TextReveal() {
     const waiting = new Set<HTMLElement>();
     const reveal = (el: HTMLElement, i: number) => {
       waiting.delete(el);
-      el.style.transitionDelay = `${Math.min(i, 4) * 90}ms`;
       el.dataset.reveal = "in";
-      const done = (ev: TransitionEvent) => {
-        if (ev.target !== el || ev.propertyName !== "transform") return;
-        el.removeEventListener("transitionend", done);
-        el.style.transitionDelay = "";
+      const delay = Math.min(i, 4) * 90;
+      const lines = splitLines(el);
+      if (!lines) { el.dataset.reveal = "done"; return; }
+      // Each line rises out of its own mask, one after another.
+      const step = 85, dur = 900;
+      lines.inners.forEach((span, n) => { span.style.transitionDelay = `${delay + n * step}ms`; });
+      requestAnimationFrame(() => requestAnimationFrame(() => lines.layer.classList.add("rv-go")));
+      window.setTimeout(() => {
+        lines.cleanup();
         el.dataset.reveal = "done";
-      };
-      el.addEventListener("transitionend", done);
+      }, delay + (lines.inners.length - 1) * step + dur + 60);
     };
     let frame = 0;
     const check = () => {
@@ -43,7 +46,7 @@ export function TextReveal() {
       waiting.forEach((el) => {
         const r = el.getBoundingClientRect();
         if (!r.width && !r.height) return; // not rendered (display: none)
-        const top = r.top - r.height; // undo the hidden-state translateY(100%)
+        const top = r.top;
         if (top < limit && r.bottom > 0) due.push([el, top]);
       });
       // Stagger things that arrive together (eyebrow, then heading), top to bottom.
@@ -77,4 +80,78 @@ export function TextReveal() {
     };
   }, []);
   return null;
+}
+
+/**
+ * Lays a temporary copy of the heading over it, split into its rendered lines, each in its own
+ * mask. The heading's own nodes (React's) are never touched: it is only hidden while the copy
+ * animates, and the copy is removed afterwards.
+ */
+function splitLines(el: HTMLElement): { layer: HTMLElement; inners: HTMLElement[]; cleanup: () => void } | null {
+  const cs = getComputedStyle(el);
+  if (cs.display === "none" || !el.textContent?.trim()) return null;
+  const madeRelative = cs.position === "static";
+  if (madeRelative) el.style.position = "relative";
+
+  const layer = document.createElement("span");
+  layer.className = "rv-lines";
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.padding = cs.padding;
+  layer.style.color = cs.color;
+
+  // Words (and forced breaks) as measurable pieces, keeping inline elements like <em> whole.
+  type Piece = { node: Node } | { br: true };
+  const pieces: Piece[] = [];
+  el.childNodes.forEach((n) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      (n.textContent || "").split(/\s+/).filter(Boolean).forEach((w) => pieces.push({ node: document.createTextNode(w) }));
+    } else if (n.nodeName === "BR") pieces.push({ br: true });
+    else if (n.nodeType === Node.ELEMENT_NODE && !(n as Element).classList.contains("rv-lines")) pieces.push({ node: n.cloneNode(true) });
+  });
+  const spans: (HTMLElement | null)[] = [];
+  pieces.forEach((p, idx) => {
+    if ("br" in p) { layer.appendChild(document.createElement("br")); spans.push(null); return; }
+    const sp = document.createElement("span");
+    sp.appendChild(p.node);
+    layer.appendChild(sp);
+    spans.push(sp);
+    if (idx < pieces.length - 1 && !("br" in pieces[idx + 1])) layer.appendChild(document.createTextNode(" "));
+  });
+  el.appendChild(layer);
+
+  // Group the words by the line they landed on.
+  const groups: HTMLElement[][] = [];
+  let lastTop = -Infinity;
+  spans.forEach((sp) => {
+    if (!sp) { lastTop = -Infinity; return; }
+    const top = sp.offsetTop;
+    if (Math.abs(top - lastTop) > 2 || !groups.length) { groups.push([]); }
+    groups[groups.length - 1].push(sp);
+    lastTop = top;
+  });
+
+  layer.textContent = "";
+  const inners: HTMLElement[] = [];
+  groups.forEach((g) => {
+    const line = document.createElement("span");
+    line.className = "rv-line";
+    const inner = document.createElement("span");
+    g.forEach((sp, k) => {
+      if (k) inner.appendChild(document.createTextNode(" "));
+      sp.childNodes.forEach((c) => inner.appendChild(c.cloneNode(true)));
+    });
+    line.appendChild(inner);
+    layer.appendChild(line);
+    inners.push(inner);
+  });
+  layer.classList.add("rv-built");
+
+  return {
+    layer,
+    inners,
+    cleanup: () => {
+      layer.remove();
+      if (madeRelative) el.style.position = "";
+    },
+  };
 }

@@ -20,7 +20,7 @@
 .cardKicker { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 1; letter-spacing: -0.03em; }
 .swatch { width: 14px; height: 14px; flex: none; background: var(--tone); outline: 1px solid var(--ink); transition: transform 0.35s ease; }
 .card:hover .swatch { transform: rotate(45deg); }
-.price { margin-top: 22px; white-space: nowrap; line-height: 1; }
+.price { margin-top: 22px; white-space: nowrap; line-height: 1; font-size: clamp(48px, 4.6vw, 72px); }
 .unit { font-size: 16px; margin-top: 8px; text-transform: lowercase; }
 .cardList { list-style: none; padding: 19px 0 0; margin: 24px 0 0; font-weight: 400; font-size: 16px; line-height: 1.25; display: grid; gap: 8px;
   background: var(--dash-h) top left / 100% 1px no-repeat; }
