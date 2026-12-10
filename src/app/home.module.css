@@ -69,11 +69,7 @@
 .projectsHead { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 30px; flex-wrap: wrap; }
 .projectGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
 .project { text-decoration: none; display: grid; gap: 18px; }
-.projectMedia { aspect-ratio: 448 / 320; background: var(--placeholder); transition: background-color 0.35s ease; }
-/* Placeholder boxes take a brand colour on hover until real project photos go in. */
-.project:nth-child(1):hover .projectMedia { background-color: var(--yellow); }
-.project:nth-child(2):hover .projectMedia { background-color: var(--pink-2); }
-.project:nth-child(3):hover .projectMedia { background-color: var(--blue); }
+.projectMedia { aspect-ratio: 448 / 320; background: var(--placeholder); }
 .project:hover p { text-decoration: underline; }
 
 /* Steps */

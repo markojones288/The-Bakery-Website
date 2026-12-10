@@ -9,6 +9,16 @@ type NavItem = { href: string; label: string; color: string };
 export function HeaderClient({ variant, nav }: { variant: "default" | "red" | "overlay"; nav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // The header sticks to the top; once the page moves it slims down, and the see-through
+  // header on the About photo turns solid so the nav stays readable over the content.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -25,7 +35,7 @@ export function HeaderClient({ variant, nav }: { variant: "default" | "red" | "o
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`site-header ${variant === "default" ? "" : variant}`}>
+    <header className={`site-header ${variant === "default" ? "" : variant} ${scrolled ? "scrolled" : ""}`}>
       <a href="#main" className="sr-only">Skip to content</a>
       <div className="wrap bar">
         <Link href="/" aria-label="The Bakery home">

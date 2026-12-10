@@ -119,8 +119,13 @@ main { display: block; }
 .textlink { text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; }
 
 /* ---------------------------------------------------------- header */
-.site-header { position: relative; z-index: 20; background: var(--bg); }
-.site-header .bar { height: var(--header-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.site-header {
+  /* Sticky on every page. */
+  position: sticky; top: 0; z-index: 50; background: var(--bg);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+html { scroll-padding-top: 80px; }
+.site-header .bar { height: var(--header-h); transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .site-header .logo { display: block; width: 122px; height: 49px; }
 .site-header nav ul { display: flex; gap: clamp(20px, 2.4vw, 34px); list-style: none; margin: 0; padding: 0; font-size: 16px; line-height: 1.15; }
 .site-header nav a { text-decoration: none; }
@@ -129,9 +134,14 @@ main { display: block; }
 .site-header .menu-btn { display: none; justify-self: end; background: none; border: 1px solid var(--ink); padding: 12px 18px; font-size: 16px; cursor: pointer; }
 .site-header.red { background: var(--red-2); }
 .site-header.red .cta { background: var(--bg); }
-.site-header.overlay { position: absolute; inset: 0 0 auto; background: transparent; color: var(--bg); }
-.site-header.overlay .logo { filter: invert(96%) sepia(6%) saturate(300%) hue-rotate(20deg); }
+.site-header.scrolled .bar { height: 72px; }
+/* The About header floats over the photo (fixed, so it takes no space) until the page scrolls. */
+.site-header.overlay { position: fixed; inset: 0 0 auto; background: transparent; color: var(--bg); }
+.site-header.overlay .logo { filter: invert(96%) sepia(6%) saturate(300%) hue-rotate(20deg); transition: filter 0.35s ease; }
 .site-header.overlay .menu-btn { border-color: var(--bg); }
+.site-header.overlay.scrolled { background: var(--bg); color: var(--ink); }
+.site-header.overlay.scrolled .logo { filter: none; }
+.site-header.overlay.scrolled .menu-btn { border-color: var(--ink); }
 
 /* ---------------------------------------------------------- mobile/overlay menu (Figma: Menu page) */
 .menu-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.75); display: flex; flex-direction: column; align-items: flex-end; padding-top: 21px; overflow-y: auto; }
